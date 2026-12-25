@@ -17,6 +17,7 @@ ptyxis_sources = [
   'ptyxis-palette.c',
   'ptyxis-palette-preview.c',
   'ptyxis-palette-preview-color.c',
+  'ptyxis-panes.c',
   'ptyxis-parking-lot.c',
   'ptyxis-preferences-list-item.c',
   'ptyxis-preferences-window.c',

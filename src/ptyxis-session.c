@@ -77,7 +77,8 @@ ptyxis_session_save (PtyxisApplication *app)
 
               if (restore_session || pinned)
                 {
-                  PtyxisTab *tab = PTYXIS_TAB (adw_tab_page_get_child (page));
+                  PtyxisPanes *panes = PTYXIS_PANES (adw_tab_page_get_child (page));
+                  PtyxisTab *tab = ptyxis_panes_get_active (panes);
                   g_autoptr(PtyxisIpcContainer) container = NULL;
                   g_autofree char *default_container = NULL;
                   g_autofree char *cwd = NULL;
@@ -100,8 +101,7 @@ ptyxis_session_save (PtyxisApplication *app)
                   is_active = ptyxis_window_get_active_tab (window) == tab;
 
                   terminal = ptyxis_tab_get_terminal (tab);
-                  columns = vte_terminal_get_column_count (VTE_TERMINAL (terminal));
-                  rows = vte_terminal_get_row_count (VTE_TERMINAL (terminal));
+                  ptyxis_panes_get_grid_size (panes, &columns, &rows);
                   cwd = ptyxis_terminal_dup_current_directory_uri (terminal);
                   zoom = ptyxis_tab_get_zoom (tab);
 

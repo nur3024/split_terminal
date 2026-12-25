@@ -640,6 +640,42 @@
       <description>Shortcut to focus the last tab</description>
     </key>
 
+    <key name="split-right" type="s">
+      <default>'&lt;ctrl&gt;&lt;shift&gt;r'</default>
+      <summary>Split Right</summary>
+      <description>Open a new terminal to the right of the current one</description>
+    </key>
+
+    <key name="split-down" type="s">
+      <default>'&lt;ctrl&gt;&lt;shift&gt;d'</default>
+      <summary>Split Down</summary>
+      <description>Open a new terminal below the current one</description>
+    </key>
+
+    <key name="focus-pane-left" type="s">
+      <default>'&lt;alt&gt;Left'</default>
+      <summary>Focus Split on the Left</summary>
+      <description>Shortcut to move the focus to another split in the same tab</description>
+    </key>
+
+    <key name="focus-pane-right" type="s">
+      <default>'&lt;alt&gt;Right'</default>
+      <summary>Focus Split on the Right</summary>
+      <description>Shortcut to move the focus to another split in the same tab</description>
+    </key>
+
+    <key name="focus-pane-up" type="s">
+      <default>'&lt;alt&gt;Up'</default>
+      <summary>Focus Split Above</summary>
+      <description>Shortcut to move the focus to another split in the same tab</description>
+    </key>
+
+    <key name="focus-pane-down" type="s">
+      <default>'&lt;alt&gt;Down'</default>
+      <summary>Focus Split Below</summary>
+      <description>Shortcut to move the focus to another split in the same tab</description>
+    </key>
+
     <key name="undo-close-tab" type="s">
       <default>'&lt;ctrl&gt;&lt;shift&gt;&lt;alt&gt;t'</default>
       <summary>Undo Close Tab</summary>

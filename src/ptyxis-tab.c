@@ -34,6 +34,7 @@
 #include "ptyxis-application.h"
 #include "ptyxis-enums.h"
 #include "ptyxis-inspector.h"
+#include "ptyxis-panes.h"
 #include "ptyxis-tab-monitor.h"
 #include "ptyxis-tab-notify.h"
 #include "ptyxis-tab-private.h"
@@ -242,6 +243,14 @@ ptyxis_tab_send_signal (PtyxisTab *self,
   ptyxis_ipc_process_call_send_signal (self->process, signum, NULL, NULL, NULL);
 }
 
+static AdwTabPage *
+ptyxis_tab_get_page (PtyxisTab *self)
+{
+  PtyxisPanes *panes = ptyxis_panes_from_tab (self);
+
+  return panes ? ptyxis_panes_get_page (panes) : NULL;
+}
+
 static gboolean
 ptyxis_tab_is_active (PtyxisTab *self)
 {
@@ -428,7 +437,7 @@ ptyxis_tab_wait_cb (GObject      *object,
     exit_action = PTYXIS_EXIT_ACTION_CLOSE;
 
   if (ADW_IS_TAB_VIEW (tab_view))
-    page = adw_tab_view_get_page (ADW_TAB_VIEW (tab_view), GTK_WIDGET (self));
+    page = ptyxis_tab_get_page (self);
 
   /* Always prepare the banner even if we don't show it because we may
    * display it again if the tab is removed from the parking lot and
@@ -455,6 +464,17 @@ ptyxis_tab_wait_cb (GObject      *object,
       break;
 
     case PTYXIS_EXIT_ACTION_CLOSE:
+      {
+        PtyxisPanes *panes = ptyxis_panes_from_tab (self);
+
+        /* Only close this pane when others still share the page */
+        if (panes != NULL && ptyxis_panes_get_n_tabs (panes) > 1)
+          {
+            ptyxis_panes_remove (panes, self);
+            break;
+          }
+      }
+
       if (ADW_IS_TAB_VIEW (tab_view) && ADW_IS_TAB_PAGE (page))
         {
           if (adw_tab_page_get_pinned (page))
@@ -670,6 +690,13 @@ ptyxis_tab_notify_contains_focus_cb (PtyxisTab               *self,
       ptyxis_tab_set_needs_attention (self, FALSE);
       g_application_withdraw_notification (G_APPLICATION (PTYXIS_APPLICATION_DEFAULT),
                                            self->uuid);
+
+      {
+        PtyxisPanes *panes = ptyxis_panes_from_tab (self);
+
+        if (panes != NULL)
+          ptyxis_panes_set_active (panes, self);
+      }
     }
 }
 
@@ -784,7 +811,6 @@ ptyxis_tab_dup_icon (PtyxisTab *self)
 static void
 ptyxis_tab_invalidate_thumbnail (PtyxisTab *self)
 {
-  GtkWidget *view;
   AdwTabPage *page;
 
   g_assert (PTYXIS_IS_TAB (self));
@@ -793,8 +819,7 @@ ptyxis_tab_invalidate_thumbnail (PtyxisTab *self)
 
   gtk_widget_queue_draw (GTK_WIDGET (self));
 
-  if ((view = gtk_widget_get_ancestor (GTK_WIDGET (self), ADW_TYPE_TAB_VIEW)) &&
-      (page = adw_tab_view_get_page (ADW_TAB_VIEW (view), GTK_WIDGET (self))))
+  if ((page = ptyxis_tab_get_page (self)))
     adw_tab_page_invalidate_thumbnail (page);
 }
 
@@ -1799,8 +1824,11 @@ ptyxis_tab_raise (PtyxisTab *self)
   g_return_if_fail (PTYXIS_IS_TAB (self));
 
   if ((tab_view = ADW_TAB_VIEW (gtk_widget_get_ancestor (GTK_WIDGET (self), ADW_TYPE_TAB_VIEW))) &&
-      (tab_page = adw_tab_view_get_page (tab_view, GTK_WIDGET (self))))
-    adw_tab_view_set_selected_page (tab_view, tab_page);
+      (tab_page = ptyxis_tab_get_page (self)))
+    {
+      ptyxis_panes_set_active (ptyxis_panes_from_tab (self), self);
+      adw_tab_view_set_selected_page (tab_view, tab_page);
+    }
 }
 
 typedef struct _Wait
@@ -1914,6 +1942,15 @@ ptyxis_tab_force_quit (PtyxisTab *self)
                       g_object_unref);
 }
 
+gboolean
+ptyxis_tab_has_exited (PtyxisTab *self)
+{
+  g_return_val_if_fail (PTYXIS_IS_TAB (self), FALSE);
+
+  return self->state == PTYXIS_TAB_STATE_EXITED ||
+         self->state == PTYXIS_TAB_STATE_FAILED;
+}
+
 PtyxisIpcProcess *
 ptyxis_tab_get_process (PtyxisTab *self)
 {
@@ -1945,14 +1982,20 @@ void
 ptyxis_tab_set_needs_attention (PtyxisTab *self,
                                 gboolean   needs_attention)
 {
-  GtkWidget *tab_view;
   AdwTabPage *page;
 
   g_return_if_fail (PTYXIS_IS_TAB (self));
 
-  if ((tab_view = gtk_widget_get_ancestor (GTK_WIDGET (self), ADW_TYPE_TAB_VIEW)) &&
-      (page = adw_tab_view_get_page (ADW_TAB_VIEW (tab_view), GTK_WIDGET (self))))
-    adw_tab_page_set_needs_attention (page, needs_attention);
+  if (!(page = ptyxis_tab_get_page (self)))
+    return;
+
+  /* A pane beside the focused one is already on screen */
+  if (needs_attention &&
+      adw_tab_page_get_selected (page) &&
+      ptyxis_panes_get_n_tabs (ptyxis_panes_from_tab (self)) > 1)
+    return;
+
+  adw_tab_page_set_needs_attention (page, needs_attention);
 }
 
 const char *

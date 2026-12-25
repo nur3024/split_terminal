@@ -33,10 +33,10 @@
   <developer id="org.gnome">
     <name translate="no">Christian Hergert</name>
   </developer>
-  <url type="homepage">https://gitlab.gnome.org/chergert/ptyxis</url>
-  <url type="bugtracker">https://gitlab.gnome.org/chergert/ptyxis/issues</url>
+  <url type="homepage">https://github.com/nur3024/boringterminal</url>
+  <url type="bugtracker">https://github.com/nur3024/boringterminal/issues</url>
   <url type="translate">https://gitlab.gnome.org/chergert/ptyxis/-/tree/main/po</url>
-  <url type="vcs-browser">https://gitlab.gnome.org/chergert/ptyxis</url>
+  <url type="vcs-browser">https://github.com/nur3024/boringterminal</url>
 
   <update_contact>chergert@gnome.org</update_contact>
   <translation type="gettext">ptyxis</translation>

@@ -23,6 +23,7 @@
 #include <adwaita.h>
 
 #include "ptyxis-profile.h"
+#include "ptyxis-panes.h"
 #include "ptyxis-tab.h"
 
 G_BEGIN_DECLS
@@ -59,5 +60,7 @@ gboolean       ptyxis_window_is_animating        (PtyxisWindow       *self);
 void           ptyxis_window_set_tab_pinned      (PtyxisWindow       *self,
                                                   PtyxisTab          *tab,
                                                   gboolean            pinned);
+void           ptyxis_window_panes_changed       (PtyxisWindow       *self,
+                                                  PtyxisPanes        *panes);
 
 G_END_DECLS

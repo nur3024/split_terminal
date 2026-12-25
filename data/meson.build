@@ -3,12 +3,13 @@ if app_is_builder
 elif app_is_generic
   app_name = 'Terminal'
 else
-  app_name = 'Ptyxis'
+  app_name = 'Ptyxis Split'
 endif
 
 desktop_config = configuration_data()
 desktop_config.set('APP_ID', app_id)
 desktop_config.set('APP_NAME', app_name)
+desktop_config.set('BINDIR', get_option('prefix') / get_option('bindir'))
 desktop_file_in = configure_file(
           input: 'org.gnome.Ptyxis.desktop.in.in',
          output: 'org.gnome.Ptyxis.desktop.in',

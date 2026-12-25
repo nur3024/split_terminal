@@ -107,6 +107,12 @@ struct _PtyxisPreferencesWindow
   PtyxisShortcutRow    *shortcut_focus_tab_last;
   PtyxisShortcutRow    *shortcut_move_next_tab;
   PtyxisShortcutRow    *shortcut_move_previous_tab;
+  PtyxisShortcutRow    *shortcut_split_right;
+  PtyxisShortcutRow    *shortcut_split_down;
+  PtyxisShortcutRow    *shortcut_focus_pane_left;
+  PtyxisShortcutRow    *shortcut_focus_pane_right;
+  PtyxisShortcutRow    *shortcut_focus_pane_up;
+  PtyxisShortcutRow    *shortcut_focus_pane_down;
   PtyxisShortcutRow    *shortcut_move_tab_left;
   PtyxisShortcutRow    *shortcut_move_tab_right;
   PtyxisShortcutRow    *shortcut_new_tab;
@@ -1044,6 +1050,24 @@ ptyxis_preferences_window_constructed (GObject *object)
                           self->shortcut_move_previous_tab, "accelerator",
                           G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
 
+  g_object_bind_property (shortcuts, "split-right",
+                          self->shortcut_split_right, "accelerator",
+                          G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
+  g_object_bind_property (shortcuts, "split-down",
+                          self->shortcut_split_down, "accelerator",
+                          G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
+  g_object_bind_property (shortcuts, "focus-pane-left",
+                          self->shortcut_focus_pane_left, "accelerator",
+                          G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
+  g_object_bind_property (shortcuts, "focus-pane-right",
+                          self->shortcut_focus_pane_right, "accelerator",
+                          G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
+  g_object_bind_property (shortcuts, "focus-pane-up",
+                          self->shortcut_focus_pane_up, "accelerator",
+                          G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
+  g_object_bind_property (shortcuts, "focus-pane-down",
+                          self->shortcut_focus_pane_down, "accelerator",
+                          G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
   g_object_bind_property (shortcuts, "move-tab-left",
                           self->shortcut_move_tab_left, "accelerator",
                           G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
@@ -1190,6 +1214,12 @@ ptyxis_preferences_window_class_init (PtyxisPreferencesWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_focus_tab_last);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_move_next_tab);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_move_previous_tab);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_split_right);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_split_down);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_focus_pane_left);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_focus_pane_right);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_focus_pane_up);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_focus_pane_down);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_move_tab_left);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_move_tab_right);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, shortcut_new_tab);

@@ -830,6 +830,46 @@
         <child>
           <object class="AdwPreferencesGroup">
             <child>
+              <object class="PtyxisShortcutRow" id="shortcut_split_right">
+                <property name="title" translatable="yes">Split Right</property>
+                <property name="shortcut-name">split-right</property>
+              </object>
+            </child>
+            <child>
+              <object class="PtyxisShortcutRow" id="shortcut_split_down">
+                <property name="title" translatable="yes">Split Down</property>
+                <property name="shortcut-name">split-down</property>
+              </object>
+            </child>
+            <child>
+              <object class="PtyxisShortcutRow" id="shortcut_focus_pane_left">
+                <property name="title" translatable="yes">Focus Split on the Left</property>
+                <property name="shortcut-name">focus-pane-left</property>
+              </object>
+            </child>
+            <child>
+              <object class="PtyxisShortcutRow" id="shortcut_focus_pane_right">
+                <property name="title" translatable="yes">Focus Split on the Right</property>
+                <property name="shortcut-name">focus-pane-right</property>
+              </object>
+            </child>
+            <child>
+              <object class="PtyxisShortcutRow" id="shortcut_focus_pane_up">
+                <property name="title" translatable="yes">Focus Split Above</property>
+                <property name="shortcut-name">focus-pane-up</property>
+              </object>
+            </child>
+            <child>
+              <object class="PtyxisShortcutRow" id="shortcut_focus_pane_down">
+                <property name="title" translatable="yes">Focus Split Below</property>
+                <property name="shortcut-name">focus-pane-down</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <child>
               <object class="PtyxisShortcutRow" id="shortcut_move_tab_left">
                 <property name="title" translatable="yes">Move Tab Left</property>
                 <property name="subtitle" translatable="yes">Move the tab one position to the left</property>

@@ -89,6 +89,7 @@ PtyxisProfile      *ptyxis_tab_get_profile                        (PtyxisTab    
 void                ptyxis_tab_apply_profile                      (PtyxisTab            *self,
                                                                    PtyxisProfile        *new_profile);
 PtyxisIpcProcess   *ptyxis_tab_get_process                        (PtyxisTab            *self);
+gboolean            ptyxis_tab_has_exited                         (PtyxisTab            *self);
 const char         *ptyxis_tab_get_uuid                           (PtyxisTab            *self);
 const char         *ptyxis_tab_get_command_line                   (PtyxisTab            *self);
 void                ptyxis_tab_set_command                        (PtyxisTab            *self,

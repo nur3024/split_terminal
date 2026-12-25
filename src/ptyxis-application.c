@@ -1427,11 +1427,11 @@ ptyxis_application_about (GSimpleAction *action,
                          "debug-info", debug_info,
                          "developer-name", "Christian Hergert",
                          "developers", developers,
-                         "issue-url", "https://gitlab.gnome.org/chergert/ptyxis/issues",
+                         "issue-url", "https://github.com/nur3024/boringterminal/issues",
                          "license-type", GTK_LICENSE_GPL_3_0,
                          "translator-credits", _("translator-credits"),
                          "version", PACKAGE_VERSION,
-                         "website", "https://gitlab.gnome.org/chergert/ptyxis",
+                         "website", "https://github.com/nur3024/boringterminal",
                          NULL);
 }
 
