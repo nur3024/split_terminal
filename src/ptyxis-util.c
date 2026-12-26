@@ -317,7 +317,7 @@ ptyxis_app_name (void)
 #elif APP_IS_GENERIC
   return _("Terminal");
 #else
-  return "Ptyxis Split";
+  return "split_terminal";
 #endif
 }
 

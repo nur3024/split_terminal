@@ -1,4 +1,4 @@
-# boringterminal
+# split_terminal
 
 **[Ptyxis](https://gitlab.gnome.org/chergert/ptyxis), the default Ubuntu terminal, with split panes. Nothing else.**
 
@@ -8,12 +8,12 @@ Ptyxis is a fast, clean GNOME terminal, but it has no split view. This fork adds
 one and leaves the rest alone: no new toolbars, no status bar, just a thin line
 between terminals.
 
-It installs as a separate app called **Ptyxis Split**, with its own settings, so
+It installs as a separate app called **split_terminal**, with its own settings, so
 your normal terminal stays as it is.
 
 > This is an unofficial fork, based on Ptyxis 50.1. It is not made or supported
 > by the Ptyxis or GNOME developers. Please report problems with it
-> [here](https://github.com/nur3024/boringterminal/issues), not to them.
+> [here](https://github.com/nur3024/split_terminal/issues), not to them.
 
 ## Features
 
@@ -58,19 +58,28 @@ sudo apt install git meson ninja-build pkgconf gettext desktop-file-utils appstr
 **2. Build and install** for your user (no `sudo`):
 
 ```bash
-git clone https://github.com/nur3024/boringterminal.git
-cd boringterminal
+git clone https://github.com/nur3024/split_terminal.git
+cd split_terminal
 ./install.sh
 ```
 
 To bring over your font, theme and profiles from Ptyxis, use
 `./install.sh --copy-settings` instead. It overwrites the matching settings in
-Ptyxis Split.
+split_terminal.
 
-**3. Open "Ptyxis Split"** from your app menu.
+**3. Open "split_terminal"** from your app menu.
 
 Programs go in `~/.local/opt/ptyxis-split`; the launcher, icon and settings
 schema go in `~/.local/share`.
+
+### Open it with Ctrl+Alt+T (Ubuntu)
+
+```bash
+echo 'org.gnome.PtyxisSplit.desktop:new-window' > ~/.config/ubuntu-xdg-terminals.list
+```
+
+This replaces that file if you already have one. To go back to your normal
+terminal, delete it.
 
 ### Update
 

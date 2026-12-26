@@ -1427,11 +1427,11 @@ ptyxis_application_about (GSimpleAction *action,
                          "debug-info", debug_info,
                          "developer-name", "Christian Hergert",
                          "developers", developers,
-                         "issue-url", "https://github.com/nur3024/boringterminal/issues",
+                         "issue-url", "https://github.com/nur3024/split_terminal/issues",
                          "license-type", GTK_LICENSE_GPL_3_0,
                          "translator-credits", _("translator-credits"),
                          "version", PACKAGE_VERSION,
-                         "website", "https://github.com/nur3024/boringterminal",
+                         "website", "https://github.com/nur3024/split_terminal",
                          NULL);
 }
 

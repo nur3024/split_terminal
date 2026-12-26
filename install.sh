@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build and install Ptyxis Split for the current user. No root needed.
+# Build and install split_terminal for the current user. No root needed.
 #   ./install.sh                  build and install
 #   ./install.sh --copy-settings  also copy font, theme and profiles from Ptyxis
 #   ./install.sh --uninstall      remove the installed files
@@ -43,4 +43,4 @@ if [ "${1:-}" = --copy-settings ]; then
   dconf dump /org/gnome/Ptyxis/ | dconf load /org/gnome/PtyxisSplit/
   echo "Copied settings from Ptyxis."
 fi
-echo "Done. Open 'Ptyxis Split' from your app menu, or run $prefix/bin/ptyxis"
+echo "Done. Open 'split_terminal' from your app menu, or run $prefix/bin/ptyxis"
